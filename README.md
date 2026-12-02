@@ -1,14 +1,14 @@
-# GLInT: Geometric Learned Invariant Transformer
+# GLInT: Geometric Learnable Invariants Transformer
 
 This repository contains the code and experiments accompanying the [_Symmetry Fingerprinting with Learnable Invariants Transformers_](https://arxiv.org/abs/2611.20150) paper.
 
-GLInT is a transformer architecture that processes _geometric tokens_ rather then vector tokens.
+GLInT is a transformer architecture that processes _geometric tokens_ rather than vector tokens.
 This enables provable equivariance as well as _soft equivariance_, where the model itself learns what symmetries are relevant from the data.
 After training we can measure the relevance of these symmetries, a process we call _symmetry fingerprinting_.
 
 ![GLInT workflow](glint-workflow.png)
 
-A GLInT block includes and _invariant embedder_ network (InvEmb) that learns relevant geometric invariants from a given set of universal pair-wise invariants $\iota(g_i,g_j)$.
+A GLInT block includes an _invariant embedder_ network (InvEmb) that learns relevant geometric invariants from a given set of universal pair-wise invariants $\iota(g_i,g_j)$.
 The pair-wise invariants are reduced to a token-wise mixed embedding
 
 $$
@@ -17,7 +17,7 @@ $$
 
 
 which is fed into a standard attention mechanism.
-The learnable noise level $\sigma$ controls the amount of noise $\varepsilon$ that is added per invariant channel to ensure the model only picks up on relevant geometric relationships and disregards irrelavant ones.
+The learnable noise level $\sigma$ controls the amount of noise $\varepsilon$ that is added per invariant channel to ensure the model only picks up on relevant geometric relationships and disregards irrelevant ones.
 
 ![GLInT Block](glint-block.svg)
 
@@ -32,9 +32,9 @@ Then go to the repository's root and do
 ```console
 uv sync
 ```
-to setup the `ssvm-glint` project environment with CUDA 13 support (the default).
+to set up the `ssvm-glint` project environment with CUDA 13 support (the default).
 
-For CPU only, CUDA 11 or CUDA 12 support replace the default `cu13` dependency group:
+For CPU-only, CUDA 11 or CUDA 12 support, replace the default `cu13` dependency group:
 ```console
 uv sync --no-group cu13 --group {cpu|cu11|cu12}
 ```
