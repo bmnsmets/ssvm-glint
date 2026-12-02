@@ -1,8 +1,21 @@
 # GLInT: Geometric Learned Invariant Transformer
 
-This repository contains the code and experiments accompanying the [_Symmetry Fingerprinting with Learnable Invariants Transformers_](https://arxiv.org/abs/2611.20150) article submission to [SSVM 2027](https://ssvm2027.github.io/).
+This repository contains the code and experiments accompanying the [_Symmetry Fingerprinting with Learnable Invariants Transformers_](https://arxiv.org/abs/2611.20150) paper.
+
+GLInT is a transformer architecture that processes _geometric tokens_ rather then vector tokens.
+This enables provable equivariance as well as _soft equivariance_, where the model itself learns what symmetries are relevant from the data.
 
 ![GLInT workflow](glint-workflow.png)
+
+A GLInT block includes and _invariant embedder_ network (InvEmb) that learns relevant geometric invariants from a given set of universal pair-wise invariants $\iota(g_i,g_j)$.
+The pair-wise invariants are reduced to a token-wise mixed embedding as per
+$$
+    w_i = \frac{\alpha}{N} \sum_{j=1}^N \text{InvEmb}(\iota(g_i,g_j) + \sigma\varepsilon) + \beta u_i,
+$$
+which is fed into a standard attention mechanism.
+The learnable noise level $\sigma$ controls the amount of noise $\varepsilon$ that is added per invariant channel to ensure the model only picks up on relevant geometric relationships and disregards irrelavant ones.
+
+![GLInT Block](glint-block.svg)
 
 ## Getting started
 
